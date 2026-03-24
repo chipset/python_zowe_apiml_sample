@@ -1,0 +1,41 @@
+eureka:
+  ssl: true
+  host: localhost
+  ipAddress: 127.0.0.1
+  port: 10011
+  servicePath: "/eureka"
+  maxRetries: 30
+  requestRetryDelay: 1000
+  registryFetchInterval: 5
+instance:
+  app: pythonjobviewer
+  scheme: https
+  vipAddress: pythonjobviewer
+  instanceId: localhost:pythonjobviewer:8000
+  homePageUrl: https://localhost:8000
+  hostName: "localhost"
+  ipAddr: "127.0.0.1"
+  port: 8000
+  securePort: 8000
+  secureVipAddress: pythonjobviewer
+  statusPageUrl: https://localhost:8000/application/info
+  healthCheckUrl: https://localhost:8000/application/health
+  nonSecurePortEnabled: false
+  securePortEnabled: true
+  metadata:
+    apiml.catalog.tile.id: "pythonjobviewer"
+    apiml.catalog.tile.title: "Python Job Viewer"
+    apiml.catalog.tile.description: "Lists z/OS jobs for a user through API ML"
+    apiml.routes.api_v1.gatewayUrl: "api/v1"
+    apiml.routes.api_v1.serviceUrl: "/"
+    apiml.apiInfo.0.apiId: "org.zowe.pythonjobviewer"
+    apiml.apiInfo.0.gatewayUrl: "api/v1"
+    apiml.apiInfo.0.swaggerUrl: "https://localhost:8000/openapi.json"
+    apiml.apiInfo.0.version: "1.0.0"
+    apiml.service.title: "Zowe API ML Job Viewer"
+    apiml.service.description: "Simple Python service that authenticates with API ML and lists jobs"
+ssl:
+  certificate: ssl/localhost.keystore.cer
+  keystore: ssl/localhost.keystore.key
+  caFile: ssl/localhost.pem
+  keyPassword: password
